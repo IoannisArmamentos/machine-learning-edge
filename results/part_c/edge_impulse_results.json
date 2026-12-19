@@ -1,0 +1,69 @@
+{
+  "provenance": "Values read from Edge Impulse Studio by the student and transcribed here. They were not measured or re-computed locally, and no Studio screenshot is stored in the repository yet. Checked locally only for internal consistency (part_c/edge_impulse_results.py --check).",
+  "configuration": {
+    "classes": ["airplane", "automobile"],
+    "training_images": 10000,
+    "test_images": 2000,
+    "input": "32x32 RGB",
+    "training_cycles": 5,
+    "learning_rate": 0.001,
+    "validation_split": 0.10,
+    "batch_size": 64,
+    "architecture": ["2D conv/pool, 16 filters", "2D conv/pool, 32 filters", "Flatten", "Dropout 0.25", "Dense output, 2 classes"],
+    "pretrained": false,
+    "confidence_threshold_requested": 0.7,
+    "confidence_threshold_note": "0.7 was the requested setting; no screenshot of the threshold setting is stored. The six recorded int8 scores are consistent with any threshold above 0.59 and at most 0.80."
+  },
+  "validation": {
+    "float32": {"accuracy_percent": 89.1, "loss": 0.25, "peak_ram_kb": 81.6, "flash_kb": 57.4},
+    "int8": {"accuracy_percent": 89.0, "loss": 0.25, "peak_ram_kb": 22.1, "flash_kb": 38.3}
+  },
+  "test": {
+    "columns": ["airplane", "automobile", "uncertain"],
+    "rows": ["airplane", "automobile"],
+    "float32": {
+      "accuracy_percent": 83.85, "correct": 1677, "incorrect": 83, "uncertain": 240,
+      "confusion_matrix": [[886, 25, 89], [58, 791, 151]]
+    },
+    "int8": {
+      "accuracy_percent": 83.90, "correct": 1678, "incorrect": 82, "uncertain": 240,
+      "confusion_matrix": [[887, 25, 88], [57, 791, 152]]
+    }
+  },
+  "int8_examples": [
+    {"sample": "airplane.test_09987", "true": "airplane", "airplane": 0.96, "automobile": 0.04, "outcome": "correct"},
+    {"sample": "airplane.test_09983", "true": "airplane", "airplane": 0.20, "automobile": 0.80, "outcome": "incorrect"},
+    {"sample": "airplane.test_09957", "true": "airplane", "airplane": 0.52, "automobile": 0.48, "outcome": "uncertain"},
+    {"sample": "automobile.test_09998", "true": "automobile", "airplane": 0.13, "automobile": 0.87, "outcome": "correct"},
+    {"sample": "automobile.test_09866", "true": "automobile", "airplane": 0.92, "automobile": 0.08, "outcome": "incorrect"},
+    {"sample": "automobile.test_09894", "true": "automobile", "airplane": 0.41, "automobile": 0.59, "outcome": "uncertain"}
+  ],
+  "device_latency_ms": {
+    "note": "Edge Impulse estimates, EON Compiler, total including image processing. Not measured on hardware.",
+    "Arduino Nano 33 BLE Sense": {"float32": 1645, "int8": 120},
+    "Arduino Nicla Vision (M7)": {"float32": 28, "int8": 12},
+    "Arduino Nicla Vision (M4)": {"float32": 172, "int8": 34},
+    "Arduino Portenta H7": {"float32": 28, "int8": 11},
+    "Arduino UNO Q": {"float32": 2, "int8": 3},
+    "Arduino VENTUNO Q": {"float32": null, "int8": null, "note": "no classifier profiling result; the 1 ms shown is image processing only"},
+    "Raspberry Pi 4": {"float32": 3, "int8": 2},
+    "Raspberry Pi 5": {"float32": 2, "int8": 2},
+    "not_profiled": ["Raspberry Pi RP2040", "Raspberry Pi RP2350"]
+  },
+  "deployment": {
+    "C8": {
+      "status": "done",
+      "result": "Int8 selected in the Deployment UI; inference ran in the phone browser with the Edge Impulse phone client.",
+      "limitation": "The precision actually executed on the phone was not independently verified. Camera example results were collected manually and are not recorded here."
+    },
+    "C9": {"status": "skipped", "result": "Optional physical microcontroller deployment not performed."},
+    "C10": {
+      "status": "attempted, not completed",
+      "attempts": [
+        {"file": "mobilenetv2_cifar10_fp32_opset13.onnx", "import": "succeeded, converted to TFLite", "cpp_deployment": "succeeded", "webassembly_and_phone": "failed: \"Failed to build binary\""},
+        {"file": "mobilenetv2_cifar10_int8_qdq_opset13.onnx (U8S8, main)", "import": "failed during TFLite conversion", "errors": ["ERROR_NEEDS_CUSTOM_OPS", "ClipByValue", "Unable to open file as blob"]},
+        {"file": "mobilenetv2_cifar10_int8_qdq_s8s8_opset13.onnx (S8S8, supplementary)", "import": "failed", "errors": [], "note": "precise cause not recorded"}
+      ]
+    }
+  }
+}

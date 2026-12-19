@@ -28,6 +28,15 @@ MSc Machine Learning, Assignment 3: compressing deep learning models for edge de
   - `mobilenetv2_ptq.ipynb` — the executed notebook with all Part B outputs (B1–B5);
   - `SUMMARY.md` — answers to B1–B5.
 - `results/part_b/` — Part B results: training log, accuracy, latency, model sizes, predictions, calibration indices, figures, and `model_files.json` (SHA-256 hashes of the local model files and the required input preprocessing).
+- `part_c/` — Part C code, Edge Impulse procedure and answers:
+  - `prepare_dataset.py` — exports the CIFAR-10 airplane and automobile images (5,000 + 5,000 training, 1,000 + 1,000 test) as lossless PNGs with Edge Impulse labels, and verifies them against CIFAR-10;
+  - `check_models.py` — checks that the Part B models are unchanged (hashes, predictions);
+  - `byom_alternatives.py` — optional compatibility files for importing the Part B models (C10), only if Edge Impulse rejects the originals;
+  - `CHECKLIST.md` — step-by-step manual instructions for C1–C10;
+  - `RESULTS_TEMPLATE.md` — the values recorded in Edge Impulse Studio;
+  - `edge_impulse_results.py` — checks the recorded values for consistency and computes the C7 memory margins;
+  - `SUMMARY.md` — answers to C1–C10.
+- `results/part_c/` — dataset manifest (original CIFAR-10 index and hashes of every image), dataset summary, Part B model check, and `edge_impulse_results.json` (the values recorded in Edge Impulse Studio).
 - `tests/` — unit tests (CPU only, no downloads).
 - `.github/workflows/tests.yml` — runs the unit tests on every pull request and on pushes to `master`.
 
@@ -84,7 +93,27 @@ Two static int8 models are produced with the same calibration: **U8S8** (uint8 a
 
 See `part_b/SUMMARY.md` for the answers to B1–B5.
 
-Code for Part C will be added in a separate branch.
+### Part C: Edge Impulse
+
+The Edge Impulse values were read from Studio and recorded by hand. Latency, RAM and flash are Edge Impulse estimates, not measurements on hardware.
+
+| Test set, threshold 0.7 | Float32 | Int8 |
+|---|---|---|
+| Accuracy (%) | 83.85 | 83.90 |
+| Uncertain (of 2,000) | 240 | 240 |
+| Peak RAM / flash (KB) | 81.6 / 57.4 | 22.1 / 38.3 |
+| Latency, Arduino Nano 33 BLE Sense (ms) | 1,645 | 120 |
+
+C1–C8 are done. C9 (optional) is not done. C10 was attempted but not completed: the Part B float32 ONNX model imported and built as a C++ library, but its WebAssembly build failed, and both Part B int8 ONNX models failed to import. See `part_c/SUMMARY.md` for the answers to C1–C10.
+
+```bash
+python -m part_c.prepare_dataset           # writes data/part_c/edge_impulse/{training,testing}/
+python -m part_c.prepare_dataset --verify  # re-checks every image against CIFAR-10
+python -m part_c.check_models              # checks the Part B models before C10
+python -m part_c.edge_impulse_results      # checks the recorded results, prints the C7 table
+```
+
+The Edge Impulse steps were manual and followed `part_c/CHECKLIST.md`.
 
 ## Ελληνικά
 
@@ -112,6 +141,15 @@ Code for Part C will be added in a separate branch.
   - `mobilenetv2_ptq.ipynb` — το εκτελεσμένο notebook με όλα τα αποτελέσματα του Μέρους Β (Β1–Β5)·
   - `SUMMARY.md` — απαντήσεις στα Β1–Β5.
 - `results/part_b/` — αποτελέσματα του Μέρους Β: log εκπαίδευσης, ακρίβεια, χρόνοι απόκρισης, μεγέθη μοντέλων, προβλέψεις, δείκτες calibration, γραφήματα, και `model_files.json` (SHA-256 hashes των τοπικών αρχείων μοντέλων και η απαιτούμενη προεπεξεργασία εισόδου).
+- `part_c/` — κώδικας, διαδικασία Edge Impulse και απαντήσεις του Μέρους Γ:
+  - `prepare_dataset.py` — εξάγει τις εικόνες airplane και automobile του CIFAR-10 (5.000 + 5.000 εκπαίδευσης, 1.000 + 1.000 ελέγχου) ως PNG χωρίς απώλειες, με ετικέτες για το Edge Impulse, και τις επαληθεύει έναντι του CIFAR-10·
+  - `check_models.py` — ελέγχει ότι τα μοντέλα του Μέρους Β δεν έχουν αλλάξει (hashes, προβλέψεις)·
+  - `byom_alternatives.py` — προαιρετικά αρχεία συμβατότητας για την εισαγωγή των μοντέλων του Μέρους Β (Γ10), μόνο αν το Edge Impulse απορρίψει τα αρχικά·
+  - `CHECKLIST.md` — αναλυτικές χειροκίνητες οδηγίες για τα Γ1–Γ10·
+  - `RESULTS_TEMPLATE.md` — οι τιμές που καταγράφηκαν στο Edge Impulse Studio·
+  - `edge_impulse_results.py` — ελέγχει τη συνέπεια των καταγεγραμμένων τιμών και υπολογίζει τα περιθώρια μνήμης του Γ7·
+  - `SUMMARY.md` — απαντήσεις στα Γ1–Γ10.
+- `results/part_c/` — κατάλογος δεδομένων (αρχικός δείκτης CIFAR-10 και hashes κάθε εικόνας), σύνοψη δεδομένων, έλεγχος μοντέλων του Μέρους Β, και `edge_impulse_results.json` (οι τιμές που καταγράφηκαν στο Edge Impulse Studio).
 - `tests/` — unit tests (μόνο CPU, χωρίς λήψεις δεδομένων).
 - `.github/workflows/tests.yml` — εκτελεί τα unit tests σε κάθε pull request και σε κάθε push στο `master`.
 
@@ -168,4 +206,24 @@ cd part_b && jupyter nbconvert --to notebook --execute --inplace --ExecutePrepro
 
 Οι απαντήσεις στα Β1–Β5 βρίσκονται στο `part_b/SUMMARY.md`.
 
-Ο κώδικας του Μέρους Γ θα προστεθεί σε ξεχωριστό branch.
+### Μέρος Γ: Edge Impulse
+
+Οι τιμές του Edge Impulse διαβάστηκαν από το Studio και καταγράφηκαν χειροκίνητα. Ο χρόνος απόκρισης, η RAM και η flash είναι εκτιμήσεις του Edge Impulse, όχι μετρήσεις σε υλικό.
+
+| Σύνολο ελέγχου, κατώφλι 0,7 | Float32 | Int8 |
+|---|---|---|
+| Ακρίβεια (%) | 83,85 | 83,90 |
+| Αβέβαιες (από 2.000) | 240 | 240 |
+| Μέγιστη RAM / flash (KB) | 81,6 / 57,4 | 22,1 / 38,3 |
+| Χρόνος απόκρισης, Arduino Nano 33 BLE Sense (ms) | 1.645 | 120 |
+
+Τα Γ1–Γ8 ολοκληρώθηκαν. Το Γ9 (προαιρετικό) δεν εκτελέστηκε. Το Γ10 επιχειρήθηκε αλλά δεν ολοκληρώθηκε: το μοντέλο ONNX float32 του Μέρους Β εισήχθη και δημιουργήθηκε ως βιβλιοθήκη C++, αλλά η δημιουργία WebAssembly απέτυχε, και η εισαγωγή και των δύο μοντέλων ONNX int8 του Μέρους Β απέτυχε. Οι απαντήσεις στα Γ1–Γ10 βρίσκονται στο `part_c/SUMMARY.md`.
+
+```bash
+python -m part_c.prepare_dataset           # δημιουργεί το data/part_c/edge_impulse/{training,testing}/
+python -m part_c.prepare_dataset --verify  # επανελέγχει κάθε εικόνα έναντι του CIFAR-10
+python -m part_c.check_models              # ελέγχει τα μοντέλα του Μέρους Β πριν από το Γ10
+python -m part_c.edge_impulse_results      # ελέγχει τα καταγεγραμμένα αποτελέσματα, τυπώνει τον πίνακα του Γ7
+```
+
+Τα βήματα στο Edge Impulse έγιναν χειροκίνητα, σύμφωνα με το `part_c/CHECKLIST.md`.
