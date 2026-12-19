@@ -1,0 +1,14 @@
+# Default: normalise text files to LF in the repository.
+* text=auto eol=lf
+
+# Professor's original files and the assignment specification:
+# store and check out byte-for-byte, with no line-ending conversion.
+original/** -text
+docs/**     -text
+
+# Binary formats
+*.pdf  binary
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.docx binary
