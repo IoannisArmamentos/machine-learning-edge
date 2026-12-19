@@ -12,3 +12,7 @@ docs/**     -text
 *.jpg  binary
 *.jpeg binary
 *.docx binary
+
+# Generated result tables: Python's csv module writes CRLF. Store them byte-for-byte
+# so the committed files are identical to what the experiments produced.
+*.csv -text

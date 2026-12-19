@@ -1,0 +1,30 @@
+protocol=validation seed=1 device=AMD Radeon RX 9070 XT
+split sizes: {'train': 54000, 'val': 6000, 'test': 10000}; checkpoint selection on 'val'
+dense epoch 1: lr=1.0000 loss=0.3078 val_acc=97.22% best=97.22%
+dense epoch 2: lr=0.7000 loss=0.0874 val_acc=98.23% best=98.23%
+dense epoch 3: lr=0.4900 loss=0.0626 val_acc=98.38% best=98.38%
+dense epoch 4: lr=0.3430 loss=0.0504 val_acc=98.72% best=98.72%
+dense epoch 5: lr=0.2401 loss=0.0442 val_acc=98.72% best=98.72%
+dense: selected epoch 4, test_acc=98.86%, 4.800 MB / 4.577 MiB
+s=0.50 ft epoch 1: loss=0.0816 val_acc=98.38% zeros_kept=True
+s=0.50 ft epoch 2: loss=0.0529 val_acc=98.92% zeros_kept=True
+s=0.50: pruned test=97.74% -> fine-tuned test=98.99% (epoch 2), actual sparsity=0.5000, size=2.4002 MB, zeros kept=True
+s=0.60 ft epoch 1: loss=0.0866 val_acc=98.68% zeros_kept=True
+s=0.60 ft epoch 2: loss=0.0551 val_acc=98.78% zeros_kept=True
+s=0.60: pruned test=97.32% -> fine-tuned test=98.90% (epoch 2), actual sparsity=0.6000, size=1.9204 MB, zeros kept=True
+s=0.70 ft epoch 1: loss=0.1115 val_acc=98.45% zeros_kept=True
+s=0.70 ft epoch 2: loss=0.0622 val_acc=98.70% zeros_kept=True
+s=0.70: pruned test=79.94% -> fine-tuned test=98.95% (epoch 2), actual sparsity=0.7000, size=1.4405 MB, zeros kept=True
+s=0.80 ft epoch 1: loss=0.1789 val_acc=98.18% zeros_kept=True
+s=0.80 ft epoch 2: loss=0.0827 val_acc=98.45% zeros_kept=True
+s=0.80: pruned test=33.59% -> fine-tuned test=98.71% (epoch 2), actual sparsity=0.8000, size=0.9607 MB, zeros kept=True
+s=0.90 ft epoch 1: loss=0.4392 val_acc=97.22% zeros_kept=True
+s=0.90 ft epoch 2: loss=0.1689 val_acc=97.90% zeros_kept=True
+s=0.90: pruned test=12.55% -> fine-tuned test=97.98% (epoch 2), actual sparsity=0.9000, size=0.4808 MB, zeros kept=True
+s=0.95 ft epoch 1: loss=1.0497 val_acc=94.45% zeros_kept=True
+s=0.95 ft epoch 2: loss=0.5263 val_acc=95.83% zeros_kept=True
+s=0.95: pruned test=7.99% -> fine-tuned test=96.17% (epoch 2), actual sparsity=0.9500, size=0.2409 MB, zeros kept=True
+s=0.99 ft epoch 1: loss=2.3023 val_acc=11.43% zeros_kept=True
+s=0.99 ft epoch 2: loss=2.3006 val_acc=11.43% zeros_kept=True
+s=0.99: pruned test=9.82% -> fine-tuned test=11.35% (epoch 1), actual sparsity=0.9900, size=0.0489 MB, zeros kept=True
+done in 107 s; results in results/part_a/seeds/validation_seed1

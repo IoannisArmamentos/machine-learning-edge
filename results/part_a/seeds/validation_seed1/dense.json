@@ -1,0 +1,17 @@
+{
+  "selected_epoch": 4,
+  "selection_split": "val",
+  "selection_acc": 98.71666717529297,
+  "test_acc": 98.85999298095703,
+  "val_acc": 98.71666717529297,
+  "params_total": 1199882,
+  "params_nonzero": 1199882,
+  "theoretical_dense_MB": 4.799528,
+  "theoretical_dense_MiB": 4.577186584472656,
+  "theoretical_nonzero_MB": 4.799528,
+  "theoretical_nonzero_MiB": 4.577186584472656,
+  "compression_ratio": 1.0,
+  "serialized_dense_bytes": 4802701,
+  "train_seconds": 29.16485571861267,
+  "checkpoint_file_bytes": 4802673
+}
