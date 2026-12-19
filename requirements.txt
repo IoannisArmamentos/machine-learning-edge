@@ -1,4 +1,4 @@
-# Verified environment for Part A (all results in results/part_a/ were produced with it):
+# Verified environment (all results in results/ were produced with it):
 #   Python 3.14.4, Kubuntu, AMD Ryzen 9 7900X, AMD Radeon RX 9070 XT
 #   torch 2.15.0+rocm7.14, torchvision 0.29.2+rocm7.14
 #
@@ -9,3 +9,10 @@ torch==2.15.0
 torchvision==0.29.2
 numpy==2.5.4
 matplotlib==3.11.2
+
+# Part B: ONNX export, ONNX Runtime int8 quantization and the executed notebook
+onnx==1.23.2
+onnxruntime==1.32.0
+onnxscript==0.7.2
+ipykernel==7.4.0
+jupyter==1.1.1

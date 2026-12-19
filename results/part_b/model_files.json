@@ -1,0 +1,175 @@
+{
+  "preprocessing": {
+    "input_name": "input",
+    "input_dtype": "float32",
+    "input_shape": [
+      1,
+      3,
+      224,
+      224
+    ],
+    "layout": "NCHW, RGB channel order",
+    "steps": [
+      "CIFAR-10 RGB image, 32x32, uint8",
+      "resize to 224x224, bilinear (torchvision Resize on a PIL image)",
+      "scale to [0, 1] (divide by 255)",
+      "normalize per channel: (x - mean) / std, mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225]"
+    ],
+    "output_name": "logits",
+    "output_shape": [
+      1,
+      10
+    ],
+    "output": "raw logits (no softmax inside the model); predicted class = argmax",
+    "class_order": [
+      "airplane",
+      "automobile",
+      "bird",
+      "cat",
+      "deer",
+      "dog",
+      "frog",
+      "horse",
+      "ship",
+      "truck"
+    ],
+    "int8_models": "also take float32 input and return float32 logits; quantization happens inside the graph"
+  },
+  "files": [
+    {
+      "key": "checkpoint",
+      "file": "models/part_b/mobilenetv2_cifar10_epoch10.pt",
+      "role": "PyTorch state_dict after epoch 10 (torchvision mobilenet_v2, classifier[1] = Linear(1280, 10))",
+      "bytes": 9197835,
+      "sha256": "a48bb74e40bbd43da2bb8045a7221d4f5657f51a50ac662493c589d9c41ea031"
+    },
+    {
+      "key": "onnx_float32",
+      "file": "models/part_b/mobilenetv2_cifar10_fp32_opset13.onnx",
+      "role": "float32 ONNX model (B3)",
+      "bytes": 8919496,
+      "sha256": "94bf739bc176400ef7d016a25d9bf9f7fdce62a9ad088c20e8a8b468f48c7edc",
+      "opset": 13,
+      "ir_version": 7,
+      "external_data": false,
+      "inputs": [
+        {
+          "name": "input",
+          "dtype": "float",
+          "shape": [
+            1,
+            3,
+            224,
+            224
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "logits",
+          "dtype": "float",
+          "shape": [
+            1,
+            10
+          ]
+        }
+      ]
+    },
+    {
+      "key": "onnx_float32_preprocessed",
+      "file": "models/part_b/mobilenetv2_cifar10_fp32_opset13_preprocessed.onnx",
+      "role": "intermediate: quant_pre_process output, the input of quantize_static",
+      "bytes": 8923572,
+      "sha256": "35502698d3fd5c3c133d4d848f29d3d1a5caa7fb5e9775f6d027855316e6a248",
+      "opset": 13,
+      "ir_version": 7,
+      "external_data": false,
+      "inputs": [
+        {
+          "name": "input",
+          "dtype": "float",
+          "shape": [
+            1,
+            3,
+            224,
+            224
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "logits",
+          "dtype": "float",
+          "shape": [
+            1,
+            10
+          ]
+        }
+      ]
+    },
+    {
+      "key": "onnx_int8_u8s8",
+      "file": "models/part_b/mobilenetv2_cifar10_int8_qdq_opset13.onnx",
+      "role": "int8 QDQ model, uint8 activations / int8 weights (main, B4-B5)",
+      "bytes": 2611543,
+      "sha256": "cd0e637471e4cb1d521fd4e2d87dbd0b655bed4de9f4c9b6cffd0a53081e7986",
+      "opset": 13,
+      "ir_version": 7,
+      "external_data": false,
+      "inputs": [
+        {
+          "name": "input",
+          "dtype": "float",
+          "shape": [
+            1,
+            3,
+            224,
+            224
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "logits",
+          "dtype": "float",
+          "shape": [
+            1,
+            10
+          ]
+        }
+      ]
+    },
+    {
+      "key": "onnx_int8_s8s8",
+      "file": "models/part_b/mobilenetv2_cifar10_int8_qdq_s8s8_opset13.onnx",
+      "role": "int8 QDQ model, int8 activations / int8 weights (supplementary)",
+      "bytes": 2611968,
+      "sha256": "2c8aeb9fc41853e5fce9d24ed9d0039341b7dc2e159af30cb1d3b58de69d2e6a",
+      "opset": 13,
+      "ir_version": 7,
+      "external_data": false,
+      "inputs": [
+        {
+          "name": "input",
+          "dtype": "float",
+          "shape": [
+            1,
+            3,
+            224,
+            224
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "logits",
+          "dtype": "float",
+          "shape": [
+            1,
+            10
+          ]
+        }
+      ]
+    }
+  ]
+}
