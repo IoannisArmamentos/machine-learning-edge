@@ -1,0 +1,57 @@
+{
+  "seed": 1,
+  "split_seed": 0,
+  "val_size": 6000,
+  "dense": {
+    "epochs": 5,
+    "optimizer": "Adadelta",
+    "lr": 1.0,
+    "scheduler": "StepLR(step_size=1, gamma=0.7)",
+    "batch_size": 256,
+    "loss": "nll_loss"
+  },
+  "finetune": {
+    "epochs": 2,
+    "optimizer": "SGD",
+    "lr": 0.1,
+    "momentum": 0.9,
+    "weight_decay": 0.0001,
+    "scheduler": "CosineAnnealingLR(T_max=2)",
+    "batch_size": 256,
+    "loss": "nll_loss"
+  },
+  "eval_batch_size": 1000,
+  "sparsities": [
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.9,
+    0.95,
+    0.99
+  ],
+  "protocol": "validation",
+  "smoke": false,
+  "determinism": {
+    "cudnn.benchmark": false,
+    "cudnn.deterministic": true,
+    "use_deterministic_algorithms": "True (warn_only)"
+  },
+  "environment": {
+    "python": "3.14.4",
+    "torch": "2.15.0+rocm7.14",
+    "hip": "7.14.60850",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+    "device": "cuda",
+    "HIP_VISIBLE_DEVICES": "0",
+    "gpu_name": "AMD Radeon RX 9070 XT",
+    "gpu_arch": "gfx1201"
+  },
+  "split_sizes": {
+    "train": 54000,
+    "val": 6000,
+    "test": 10000
+  },
+  "selection_split": "val",
+  "total_seconds": 107.29233312606812
+}

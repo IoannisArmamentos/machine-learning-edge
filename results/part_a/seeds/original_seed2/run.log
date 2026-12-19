@@ -1,0 +1,30 @@
+protocol=original seed=2 device=AMD Radeon RX 9070 XT
+split sizes: {'train': 60000, 'val': 0, 'test': 10000}; checkpoint selection on 'test'
+dense epoch 1: lr=1.0000 loss=0.2751 test_acc=97.91% best=97.91%
+dense epoch 2: lr=0.7000 loss=0.0770 test_acc=98.72% best=98.72%
+dense epoch 3: lr=0.4900 loss=0.0558 test_acc=98.96% best=98.96%
+dense epoch 4: lr=0.3430 loss=0.0437 test_acc=99.02% best=99.02%
+dense epoch 5: lr=0.2401 loss=0.0354 test_acc=99.14% best=99.14%
+dense: selected epoch 5, test_acc=99.14%, 4.800 MB / 4.577 MiB
+s=0.50 ft epoch 1: loss=0.0665 test_acc=98.98% zeros_kept=True
+s=0.50 ft epoch 2: loss=0.0427 test_acc=99.09% zeros_kept=True
+s=0.50: pruned test=98.56% -> fine-tuned test=99.09% (epoch 2), actual sparsity=0.5000, size=2.4002 MB, zeros kept=True
+s=0.60 ft epoch 1: loss=0.0758 test_acc=99.01% zeros_kept=True
+s=0.60 ft epoch 2: loss=0.0446 test_acc=99.01% zeros_kept=True
+s=0.60: pruned test=94.31% -> fine-tuned test=99.01% (epoch 1), actual sparsity=0.6000, size=1.9204 MB, zeros kept=True
+s=0.70 ft epoch 1: loss=0.0971 test_acc=98.93% zeros_kept=True
+s=0.70 ft epoch 2: loss=0.0519 test_acc=99.09% zeros_kept=True
+s=0.70: pruned test=82.75% -> fine-tuned test=99.09% (epoch 2), actual sparsity=0.7000, size=1.4405 MB, zeros kept=True
+s=0.80 ft epoch 1: loss=0.1473 test_acc=98.60% zeros_kept=True
+s=0.80 ft epoch 2: loss=0.0692 test_acc=98.98% zeros_kept=True
+s=0.80: pruned test=70.19% -> fine-tuned test=98.98% (epoch 2), actual sparsity=0.8000, size=0.9607 MB, zeros kept=True
+s=0.90 ft epoch 1: loss=0.3532 test_acc=98.24% zeros_kept=True
+s=0.90 ft epoch 2: loss=0.1525 test_acc=98.43% zeros_kept=True
+s=0.90: pruned test=11.78% -> fine-tuned test=98.43% (epoch 2), actual sparsity=0.9000, size=0.4808 MB, zeros kept=True
+s=0.95 ft epoch 1: loss=0.9408 test_acc=94.23% zeros_kept=True
+s=0.95 ft epoch 2: loss=0.5384 test_acc=95.81% zeros_kept=True
+s=0.95: pruned test=9.28% -> fine-tuned test=95.81% (epoch 2), actual sparsity=0.9500, size=0.2409 MB, zeros kept=True
+s=0.99 ft epoch 1: loss=2.2776 test_acc=26.18% zeros_kept=True
+s=0.99 ft epoch 2: loss=2.2423 test_acc=26.33% zeros_kept=True
+s=0.99: pruned test=10.10% -> fine-tuned test=26.33% (epoch 2), actual sparsity=0.9900, size=0.0489 MB, zeros kept=True
+done in 115 s; results in results/part_a/seeds/original_seed2

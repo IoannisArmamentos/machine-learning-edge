@@ -1,0 +1,178 @@
+{
+  "test_class_counts": [
+    980,
+    1135,
+    1032,
+    1010,
+    982,
+    892,
+    958,
+    1028,
+    974,
+    1009
+  ],
+  "runs": {
+    "original": {
+      "pruned_prediction_histogram": [
+        0,
+        0,
+        10000,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finetuned_prediction_histogram": [
+        1215,
+        1710,
+        1255,
+        203,
+        1580,
+        628,
+        1352,
+        519,
+        0,
+        1538
+      ],
+      "finetuned_test_acc": 54.18999791145325
+    },
+    "validation": {
+      "pruned_prediction_histogram": [
+        0,
+        0,
+        10000,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finetuned_prediction_histogram": [
+        0,
+        10000,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finetuned_test_acc": 11.349999904632568
+    },
+    "seeds/original_seed1": {
+      "pruned_prediction_histogram": [
+        0,
+        10000,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finetuned_prediction_histogram": [
+        0,
+        2527,
+        1723,
+        1475,
+        0,
+        0,
+        1576,
+        1453,
+        0,
+        1246
+      ],
+      "finetuned_test_acc": 42.78999865055084
+    },
+    "seeds/original_seed2": {
+      "pruned_prediction_histogram": [
+        0,
+        0,
+        0,
+        10000,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finetuned_prediction_histogram": [
+        0,
+        3112,
+        0,
+        0,
+        0,
+        0,
+        3156,
+        1319,
+        279,
+        2134
+      ],
+      "finetuned_test_acc": 26.330000162124634
+    },
+    "seeds/validation_seed1": {
+      "pruned_prediction_histogram": [
+        0,
+        0,
+        0,
+        0,
+        10000,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finetuned_prediction_histogram": [
+        0,
+        10000,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finetuned_test_acc": 11.349999904632568
+    },
+    "seeds/validation_seed2": {
+      "pruned_prediction_histogram": [
+        0,
+        0,
+        0,
+        10000,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finetuned_prediction_histogram": [
+        1509,
+        2611,
+        943,
+        0,
+        752,
+        0,
+        1188,
+        1977,
+        0,
+        1020
+      ],
+      "finetuned_test_acc": 45.94999849796295
+    }
+  }
+}
