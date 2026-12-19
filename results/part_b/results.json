@@ -1,0 +1,400 @@
+{
+  "config": {
+    "seed": 0,
+    "epochs": 10,
+    "learning_rate": 0.001,
+    "batch_size": 64,
+    "loss": "CrossEntropyLoss",
+    "optimizer": "Adam",
+    "weights": "torchvision MobileNet_V2_Weights.IMAGENET1K_V1, all layers fine-tuned",
+    "preprocessing": "Resize((224, 224)) -> ToTensor -> Normalize(ImageNet mean/std); no augmentation",
+    "model_selection": "none: model after the last epoch",
+    "calibration": "1,000 test images, numpy default_rng(seed=0).choice without replacement",
+    "quantization": "ONNX Runtime static PTQ, QDQ, per-channel int8 weights, MinMax; main: uint8 activations (U8S8); supplementary: int8 activations (S8S8)",
+    "onnx_opset": 13,
+    "latency": "batch 1, preprocessing not timed, 100 warm-up runs; ORT CPUExecutionProvider, ORT_ENABLE_ALL, sequential; 1 thread pinned to CPU 2 (main), 12 threads pinned to CPUs 0-11 (one per physical core, supplementary)",
+    "determinism": {
+      "cudnn.benchmark": false,
+      "cudnn.deterministic": true,
+      "use_deterministic_algorithms": "True (warn_only)"
+    }
+  },
+  "environment": {
+    "python": "3.14.4",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+    "torch": "2.15.0+rocm7.14",
+    "torchvision": "0.29.2+rocm7.14",
+    "numpy": "2.5.4",
+    "onnx": "1.23.2",
+    "onnxruntime": "1.32.0",
+    "matplotlib": "3.11.2",
+    "gpu": "AMD Radeon RX 9070 XT",
+    "cpu": "AMD Ryzen 9 7900X 12-Core Processor",
+    "logical_cpus": 24,
+    "cpu_governor": "powersave",
+    "HIP_VISIBLE_DEVICES": "0"
+  },
+  "accuracy": {
+    "pytorch_float32": {
+      "all": 90.36999999999999,
+      "non_calibration": 90.35555555555555,
+      "calibration": 90.5
+    },
+    "onnx_float32": {
+      "all": 90.36999999999999,
+      "non_calibration": 90.35555555555555,
+      "calibration": 90.5
+    },
+    "onnx_int8": {
+      "all": 89.7,
+      "non_calibration": 89.61111111111111,
+      "calibration": 90.5
+    },
+    "onnx_int8_s8s8": {
+      "all": 89.53999999999999,
+      "non_calibration": 89.44444444444444,
+      "calibration": 90.4
+    }
+  },
+  "agreement": {
+    "pytorch_vs_onnx_float32": 10000,
+    "onnx_float32_vs_int8": 9635,
+    "onnx_float32_vs_int8_s8s8": 9624,
+    "onnx_1_thread_vs_12_threads": {
+      "float32": 10000,
+      "int8": 10000
+    },
+    "images": 10000
+  },
+  "parity_pytorch_vs_onnx_float32": {
+    "images": 500,
+    "max_abs_logit_difference": 2.288818359375e-05,
+    "argmax_agreement": 500
+  },
+  "sizes": {
+    "pytorch_state_dict_bytes": 9197835,
+    "parameters": 2236682,
+    "parameters_x_4_bytes": 8946728,
+    "onnx_float32_bytes": 8919496,
+    "onnx_float32_preprocessed_bytes": 8923572,
+    "onnx_int8_bytes": 2611543,
+    "onnx_int8_s8s8_bytes": 2611968
+  },
+  "latency_pytorch": {
+    "gpu": {
+      "n": 10000,
+      "mean_ms": 4.877440933105754,
+      "median_ms": 4.794516500624013,
+      "p95_ms": 5.508000002009794,
+      "std_ms": 0.3245508466071228,
+      "min_ms": 4.35347299935529,
+      "max_ms": 8.298652999656042
+    },
+    "cpu_1_thread": {
+      "n": 1000,
+      "mean_ms": 10.63159966990861,
+      "median_ms": 10.511256999961915,
+      "p95_ms": 11.888460001500789,
+      "std_ms": 0.5773733180111504,
+      "min_ms": 9.568034001858905,
+      "max_ms": 13.431511997623602
+    }
+  },
+  "latency_onnxruntime": [
+    {
+      "model": "float32",
+      "threads": 1,
+      "round": 1,
+      "n": 10000,
+      "mean_ms": 4.949211298487353,
+      "median_ms": 4.886388500381145,
+      "p95_ms": 5.445052000141004,
+      "std_ms": 0.2433799613707961,
+      "min_ms": 4.5686649973504245,
+      "max_ms": 6.671813996945275
+    },
+    {
+      "model": "int8",
+      "threads": 1,
+      "round": 1,
+      "n": 10000,
+      "mean_ms": 2.358382025484025,
+      "median_ms": 2.28221350153035,
+      "p95_ms": 2.911668998422101,
+      "std_ms": 0.2189474746653006,
+      "min_ms": 2.120281002135016,
+      "max_ms": 3.9180999992822763
+    },
+    {
+      "model": "float32",
+      "threads": 1,
+      "round": 2,
+      "n": 10000,
+      "mean_ms": 4.925056776016572,
+      "median_ms": 4.904186500425567,
+      "p95_ms": 5.290974000672577,
+      "std_ms": 0.18793912425300927,
+      "min_ms": 4.522528000961756,
+      "max_ms": 6.393042996933218
+    },
+    {
+      "model": "int8",
+      "threads": 1,
+      "round": 2,
+      "n": 10000,
+      "mean_ms": 2.281954777917781,
+      "median_ms": 2.2445080012403196,
+      "p95_ms": 2.580972002760973,
+      "std_ms": 0.13386286722260224,
+      "min_ms": 2.097969001624733,
+      "max_ms": 2.978745000291383
+    },
+    {
+      "model": "float32",
+      "threads": 12,
+      "round": 1,
+      "n": 10000,
+      "mean_ms": 1.8106224706367358,
+      "median_ms": 1.598120499693323,
+      "p95_ms": 3.3996109996223822,
+      "std_ms": 0.899849907807828,
+      "min_ms": 1.4393989986274391,
+      "max_ms": 12.399143000948243
+    },
+    {
+      "model": "int8",
+      "threads": 12,
+      "round": 1,
+      "n": 10000,
+      "mean_ms": 2.3984617033918765,
+      "median_ms": 1.19544799963478,
+      "p95_ms": 6.365020999510307,
+      "std_ms": 1.9965422384883071,
+      "min_ms": 0.9332530025858432,
+      "max_ms": 16.774798001279123
+    },
+    {
+      "model": "int8_s8s8",
+      "threads": 1,
+      "round": 1,
+      "n": 10000,
+      "mean_ms": 3.9815980746003334,
+      "median_ms": 3.927116500562988,
+      "p95_ms": 4.4564050003828015,
+      "std_ms": 0.23727619230260868,
+      "min_ms": 3.5271790002298076,
+      "max_ms": 7.015876999503234
+    }
+  ],
+  "quantization": {
+    "main_u8s8": {
+      "quant_format": "QDQ",
+      "activation_type": "QUInt8",
+      "weight_type": "QInt8",
+      "per_channel": true,
+      "calibrate_method": "MinMax",
+      "reduce_range": false
+    },
+    "supplementary_s8s8": {
+      "quant_format": "QDQ",
+      "activation_type": "QInt8",
+      "weight_type": "QInt8",
+      "per_channel": true,
+      "calibrate_method": "MinMax",
+      "reduce_range": false
+    }
+  },
+  "onnx_float32": {
+    "file": "models/part_b/mobilenetv2_cifar10_fp32_opset13.onnx",
+    "file_bytes": 8919496,
+    "ir_version": 7,
+    "opsets": {
+      "ai.onnx": 13
+    },
+    "num_nodes": 170,
+    "op_types": {
+      "Add": 10,
+      "Clip": 35,
+      "Constant": 70,
+      "Conv": 52,
+      "Flatten": 1,
+      "Gemm": 1,
+      "GlobalAveragePool": 1
+    },
+    "initializer_elements_by_dtype": {
+      "FLOAT": 2219626
+    },
+    "initializer_bytes_by_dtype": {
+      "FLOAT": 8878504
+    },
+    "uses_external_data": false
+  },
+  "onnx_int8": {
+    "file": "models/part_b/mobilenetv2_cifar10_int8_qdq_opset13.onnx",
+    "file_bytes": 2611543,
+    "ir_version": 7,
+    "opsets": {
+      "ai.onnx": 13,
+      "ai.onnx.ml": 5,
+      "ai.onnx.training": 1,
+      "ai.onnx.preview": 1,
+      "com.microsoft": 1,
+      "ai.onnx.preview.training": 1,
+      "com.microsoft.experimental": 1,
+      "com.microsoft.nchwc": 1,
+      "org.pytorch.aten": 1
+    },
+    "num_nodes": 303,
+    "op_types": {
+      "Add": 10,
+      "Conv": 52,
+      "DequantizeLinear": 172,
+      "Flatten": 1,
+      "Gemm": 1,
+      "GlobalAveragePool": 1,
+      "QuantizeLinear": 66
+    },
+    "initializer_elements_by_dtype": {
+      "UINT8": 65,
+      "FLOAT": 34197,
+      "INT8": 2219626,
+      "INT32": 34132
+    },
+    "initializer_bytes_by_dtype": {
+      "UINT8": 65,
+      "FLOAT": 136788,
+      "INT8": 2219626,
+      "INT32": 136528
+    },
+    "uses_external_data": false
+  },
+  "onnx_int8_s8s8": {
+    "file": "models/part_b/mobilenetv2_cifar10_int8_qdq_s8s8_opset13.onnx",
+    "file_bytes": 2611968,
+    "ir_version": 7,
+    "opsets": {
+      "ai.onnx": 13,
+      "ai.onnx.ml": 5,
+      "ai.onnx.training": 1,
+      "ai.onnx.preview": 1,
+      "com.microsoft": 1,
+      "ai.onnx.preview.training": 1,
+      "com.microsoft.experimental": 1,
+      "com.microsoft.nchwc": 1,
+      "org.pytorch.aten": 1
+    },
+    "num_nodes": 303,
+    "op_types": {
+      "Add": 10,
+      "Conv": 52,
+      "DequantizeLinear": 172,
+      "Flatten": 1,
+      "Gemm": 1,
+      "GlobalAveragePool": 1,
+      "QuantizeLinear": 66
+    },
+    "initializer_elements_by_dtype": {
+      "INT8": 2219691,
+      "FLOAT": 34197,
+      "INT32": 34132
+    },
+    "initializer_bytes_by_dtype": {
+      "INT8": 2219691,
+      "FLOAT": 136788,
+      "INT32": 136528
+    },
+    "uses_external_data": false
+  },
+  "onnxruntime_executed_ops": {
+    "float32": {
+      "Conv": 52,
+      "Flatten": 1,
+      "Gemm": 1,
+      "GlobalAveragePool": 1,
+      "ReorderOutput": 1
+    },
+    "int8_u8s8": {
+      "DequantizeLinear": 1,
+      "Flatten": 1,
+      "QGemm": 1,
+      "QLinearAdd": 10,
+      "QLinearConv": 52,
+      "QLinearGlobalAveragePool": 1,
+      "QuantizeLinear": 1,
+      "Transpose": 2
+    },
+    "int8_s8s8": {
+      "Add": 10,
+      "Conv": 15,
+      "DequantizeLinear": 76,
+      "Flatten": 1,
+      "QGemm": 1,
+      "QLinearConv": 37,
+      "QLinearGlobalAveragePool": 1,
+      "QuantizeLinear": 36,
+      "Transpose": 32
+    }
+  },
+  "per_class_accuracy": [
+    {
+      "class": "airplane",
+      "images": 1000,
+      "float32_acc": 91.7,
+      "int8_acc": 89.8
+    },
+    {
+      "class": "automobile",
+      "images": 1000,
+      "float32_acc": 92.60000000000001,
+      "int8_acc": 93.4
+    },
+    {
+      "class": "bird",
+      "images": 1000,
+      "float32_acc": 88.4,
+      "int8_acc": 89.0
+    },
+    {
+      "class": "cat",
+      "images": 1000,
+      "float32_acc": 83.7,
+      "int8_acc": 88.3
+    },
+    {
+      "class": "deer",
+      "images": 1000,
+      "float32_acc": 91.8,
+      "int8_acc": 91.3
+    },
+    {
+      "class": "dog",
+      "images": 1000,
+      "float32_acc": 92.5,
+      "int8_acc": 88.3
+    },
+    {
+      "class": "frog",
+      "images": 1000,
+      "float32_acc": 93.5,
+      "int8_acc": 92.60000000000001
+    },
+    {
+      "class": "horse",
+      "images": 1000,
+      "float32_acc": 85.0,
+      "int8_acc": 80.10000000000001
+    },
+    {
+      "class": "ship",
+      "images": 1000,
+      "float32_acc": 89.8,
+      "int8_acc": 91.4
+    },
+    {
+      "class": "truck",
+      "images": 1000,
+      "float32_acc": 94.69999999999999,
+      "int8_acc": 92.80000000000001
+    }
+  ]
+}

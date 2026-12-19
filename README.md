@@ -22,14 +22,20 @@ MSc Machine Learning, Assignment 3: compressing deep learning models for edge de
   - `inspect_predictions.py` — prediction histograms at sparsity 0.99;
   - `SUMMARY.md` — answers to A1–A5.
 - `results/part_a/` — measured results: per-epoch logs, pruning tables (CSV), per-layer sparsity, configuration, figures. The seed-0 runs (`original/`, `validation/`) are the main results; `seeds/` and `seed_aggregate.csv` are supplementary.
+- `part_b/` — Part B code and answers:
+  - `ptq_lib.py` — model, CIFAR-10 data, training, ONNX export, int8 quantization, latency helpers;
+  - `build_notebook.py` — generates the notebook;
+  - `mobilenetv2_ptq.ipynb` — the executed notebook with all Part B outputs (B1–B5);
+  - `SUMMARY.md` — answers to B1–B5.
+- `results/part_b/` — Part B results: training log, accuracy, latency, model sizes, predictions, calibration indices, figures, and `model_files.json` (SHA-256 hashes of the local model files and the required input preprocessing).
 - `tests/` — unit tests (CPU only, no downloads).
 - `.github/workflows/tests.yml` — runs the unit tests on every pull request and on pushes to `master`.
 
-Datasets (`data/`) and model checkpoints (`models/`) are generated locally and are not tracked.
+Datasets (`data/`) and model files (`models/`: checkpoints and ONNX models) are generated locally and are not tracked.
 
 ### Installation
 
-Verified environment: Python 3.14.4, PyTorch 2.15.0+rocm7.14, torchvision 0.29.2+rocm7.14, NumPy 2.5.4, Matplotlib 3.11.2, on Kubuntu with an AMD Radeon RX 9070 XT. The versions are pinned in `requirements.txt`; torch and torchvision come from the PyTorch index that matches the hardware:
+Verified environment: Python 3.14.4, PyTorch 2.15.0+rocm7.14, torchvision 0.29.2+rocm7.14, NumPy 2.5.4, Matplotlib 3.11.2, ONNX 1.23.2, ONNX Runtime 1.32.0, ONNX Script 0.7.2, Jupyter 1.1.1, ipykernel 7.4.0, on Kubuntu with an AMD Ryzen 9 7900X and an AMD Radeon RX 9070 XT. The versions are pinned in `requirements.txt`; torch and torchvision come from the PyTorch index that matches the hardware:
 
 ```bash
 python3.14 -m venv .venv && source .venv/bin/activate
@@ -59,7 +65,26 @@ python -m part_a.inspect_predictions                     # prediction histograms
 
 `--seed` sets the training seed (default 0; results for other seeds go to `results/part_a/seeds/`). `--smoke` runs a short check (1,000 images, 1 epoch, 2 sparsities). MNIST is downloaded to `data/` on the first run.
 
-Code for Parts B and C will be added in separate branches.
+### Part B: how to reproduce
+
+```bash
+python -m part_b.build_notebook          # writes part_b/mobilenetv2_ptq.ipynb
+cd part_b && jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=-1 mobilenetv2_ptq.ipynb
+```
+
+The notebook downloads CIFAR-10 (~170 MB) to `data/`, fine-tunes MobileNetV2 on the GPU (10 epochs), exports and quantizes the ONNX models into `models/part_b/`, and writes the results to `results/part_b/`. If the checkpoint and training log already exist, training is skipped and the checkpoint is loaded. `PART_B_SMOKE=1` runs a short check on small subsets in a separate folder.
+
+Two static int8 models are produced with the same calibration: **U8S8** (uint8 activations, int8 weights) is the main one, because ONNX Runtime runs all its convolutions and additions as integer kernels on the test CPU; **S8S8** (int8 activations, int8 weights) is a supplementary comparison. Main results (CPU, 1 thread, 10,000 test images; full test set / 9,000 non-calibration images):
+
+| | Float32 | Int8 U8S8 | Int8 S8S8 |
+|---|---|---|---|
+| Accuracy (%) | 90.37 / 90.36 | 89.70 / 89.61 | 89.54 / 89.44 |
+| Mean latency (ms) | 4.949 | 2.358 | 3.982 |
+| ONNX file size (MB) | 8.92 | 2.61 | 2.61 |
+
+See `part_b/SUMMARY.md` for the answers to B1–B5.
+
+Code for Part C will be added in a separate branch.
 
 ## Ελληνικά
 
@@ -81,14 +106,20 @@ Code for Parts B and C will be added in separate branches.
   - `inspect_predictions.py` — ιστογράμματα προβλέψεων για sparsity 0.99·
   - `SUMMARY.md` — απαντήσεις στα Α1–Α5.
 - `results/part_a/` — μετρημένα αποτελέσματα: logs ανά εποχή, πίνακες pruning (CSV), sparsity ανά επίπεδο, ρυθμίσεις, γραφήματα. Οι εκτελέσεις με seed 0 (`original/`, `validation/`) είναι τα κύρια αποτελέσματα· τα `seeds/` και `seed_aggregate.csv` είναι συμπληρωματικά.
+- `part_b/` — κώδικας και απαντήσεις του Μέρους Β:
+  - `ptq_lib.py` — μοντέλο, δεδομένα CIFAR-10, εκπαίδευση, εξαγωγή ONNX, κβαντοποίηση int8, μέτρηση χρόνου απόκρισης·
+  - `build_notebook.py` — δημιουργεί το notebook·
+  - `mobilenetv2_ptq.ipynb` — το εκτελεσμένο notebook με όλα τα αποτελέσματα του Μέρους Β (Β1–Β5)·
+  - `SUMMARY.md` — απαντήσεις στα Β1–Β5.
+- `results/part_b/` — αποτελέσματα του Μέρους Β: log εκπαίδευσης, ακρίβεια, χρόνοι απόκρισης, μεγέθη μοντέλων, προβλέψεις, δείκτες calibration, γραφήματα, και `model_files.json` (SHA-256 hashes των τοπικών αρχείων μοντέλων και η απαιτούμενη προεπεξεργασία εισόδου).
 - `tests/` — unit tests (μόνο CPU, χωρίς λήψεις δεδομένων).
 - `.github/workflows/tests.yml` — εκτελεί τα unit tests σε κάθε pull request και σε κάθε push στο `master`.
 
-Τα δεδομένα (`data/`) και τα checkpoints των μοντέλων (`models/`) δημιουργούνται τοπικά και δεν αποθηκεύονται στο αποθετήριο.
+Τα δεδομένα (`data/`) και τα αρχεία μοντέλων (`models/`: checkpoints και μοντέλα ONNX) δημιουργούνται τοπικά και δεν αποθηκεύονται στο αποθετήριο.
 
 ### Εγκατάσταση
 
-Επαληθευμένο περιβάλλον: Python 3.14.4, PyTorch 2.15.0+rocm7.14, torchvision 0.29.2+rocm7.14, NumPy 2.5.4, Matplotlib 3.11.2, σε Kubuntu με AMD Radeon RX 9070 XT. Οι εκδόσεις ορίζονται στο `requirements.txt`· τα torch και torchvision εγκαθίστανται από το PyTorch index που αντιστοιχεί στο υλικό:
+Επαληθευμένο περιβάλλον: Python 3.14.4, PyTorch 2.15.0+rocm7.14, torchvision 0.29.2+rocm7.14, NumPy 2.5.4, Matplotlib 3.11.2, ONNX 1.23.2, ONNX Runtime 1.32.0, ONNX Script 0.7.2, Jupyter 1.1.1, ipykernel 7.4.0, σε Kubuntu με AMD Ryzen 9 7900X και AMD Radeon RX 9070 XT. Οι εκδόσεις ορίζονται στο `requirements.txt`· τα torch και torchvision εγκαθίστανται από το PyTorch index που αντιστοιχεί στο υλικό:
 
 ```bash
 python3.14 -m venv .venv && source .venv/bin/activate
@@ -118,4 +149,23 @@ python -m part_a.inspect_predictions                     # ιστογράμμα�
 
 Η επιλογή `--seed` ορίζει το seed της εκπαίδευσης (προεπιλογή 0· τα αποτελέσματα των άλλων seeds αποθηκεύονται στο `results/part_a/seeds/`). Η επιλογή `--smoke` κάνει σύντομο έλεγχο (1.000 εικόνες, 1 εποχή, 2 τιμές sparsity). Το MNIST κατεβαίνει στον φάκελο `data/` στην πρώτη εκτέλεση.
 
-Ο κώδικας των Μερών Β και Γ θα προστεθεί σε ξεχωριστά branches.
+### Μέρος Β: αναπαραγωγή
+
+```bash
+python -m part_b.build_notebook          # δημιουργεί το part_b/mobilenetv2_ptq.ipynb
+cd part_b && jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=-1 mobilenetv2_ptq.ipynb
+```
+
+Το notebook κατεβάζει το CIFAR-10 (~170 MB) στον φάκελο `data/`, κάνει fine-tuning του MobileNetV2 στην GPU (10 εποχές), εξάγει και κβαντοποιεί τα μοντέλα ONNX στον φάκελο `models/part_b/` και γράφει τα αποτελέσματα στον φάκελο `results/part_b/`. Αν υπάρχουν ήδη το checkpoint και το log εκπαίδευσης, η εκπαίδευση παραλείπεται και φορτώνεται το checkpoint. Η μεταβλητή `PART_B_SMOKE=1` εκτελεί σύντομο έλεγχο σε μικρά υποσύνολα, σε ξεχωριστό φάκελο.
+
+Παράγονται δύο στατικά κβαντοποιημένα μοντέλα int8 με την ίδια βαθμονόμηση (calibration): το **U8S8** (ενεργοποιήσεις uint8, βάρη int8) είναι το κύριο, επειδή το ONNX Runtime εκτελεί όλες τις συνελίξεις και τις προσθέσεις του με ακέραιους πυρήνες στον επεξεργαστή των μετρήσεων· το **S8S8** (ενεργοποιήσεις int8, βάρη int8) είναι συμπληρωματική σύγκριση. Κύρια αποτελέσματα (CPU, 1 νήμα, 10.000 εικόνες ελέγχου· πλήρες σύνολο ελέγχου / 9.000 εικόνες εκτός βαθμονόμησης):
+
+| | Float32 | Int8 U8S8 | Int8 S8S8 |
+|---|---|---|---|
+| Ακρίβεια (%) | 90,37 / 90,36 | 89,70 / 89,61 | 89,54 / 89,44 |
+| Μέσος χρόνος απόκρισης (ms) | 4,949 | 2,358 | 3,982 |
+| Μέγεθος αρχείου ONNX (MB) | 8,92 | 2,61 | 2,61 |
+
+Οι απαντήσεις στα Β1–Β5 βρίσκονται στο `part_b/SUMMARY.md`.
+
+Ο κώδικας του Μέρους Γ θα προστεθεί σε ξεχωριστό branch.
